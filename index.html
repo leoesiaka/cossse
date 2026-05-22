@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Page</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#000000;
+      --muted:#6a6a6a;
+      --footer:#efefef;
+      --shadow:0 14px 40px rgba(0,0,0,.12);
+
+      --toggle-size:64px;
+      --toggle-cell:32px;
+      --toggle-rest:#7a7a7a;
+      --toggle-hover:#000000;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    main{position:relative}
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      position:relative;
+      overflow:hidden;
+      background:#000;
+    }
+
+    .hero video{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      background:#000;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.18);
+      z-index:1;
+    }
+
+    /* Top bar with logo left and nav right */
+    .hero-topbar{
+      position:absolute;
+      top:14px;
+      left:14px;
+      right:14px;
+      z-index:3;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      pointer-events:none;
+      gap:16px;
+    }
+
+    .hero-logo{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:auto;
+      flex:0 0 auto;
+    }
+
+    .hero-logo img{
+      display:block;
+      width:120px;
+      height:auto;
+      object-fit:contain;
+    }
+
+    /* Nav pinned to top-right */
+    .quick-nav{
+      position:static;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      pointer-events:auto;
+      flex-direction:row;
+      justify-content:flex-end;
+    }
+
+    .brand-toggle{
+      width:var(--toggle-size);
+      height:var(--toggle-size);
+      display:grid;
+      grid-template-columns:var(--toggle-cell) var(--toggle-cell);
+      grid-template-rows:var(--toggle-cell) var(--toggle-cell);
+      background:transparent;
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+
+    .toggle-part{
+      appearance:none;
+      border:0;
+      padding:0;
+      margin:0;
+      display:block;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:var(--toggle-rest);
+      cursor:pointer;
+      transition:background .18s ease, transform .18s ease, filter .18s ease;
+    }
+
+    .toggle-part:hover,
+    .toggle-part:focus-visible{
+      background:var(--toggle-hover);
+      outline:none;
+    }
+
+    .toggle-part:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.02);
+    }
+
+    .part-work{
+      grid-column:1;
+      grid-row:1;
+      border-radius:0;
+      background:var(--toggle-rest);
+    }
+
+    .part-about{
+      grid-column:1;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-top-right-radius:999px;
+    }
+
+    .part-contact{
+      grid-column:2;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-radius:0;
+    }
+
+    .spacer{
+      grid-column:2;
+      grid-row:1;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:transparent;
+      pointer-events:none;
+    }
+
+    .quick-label{
+      min-width:110px;
+      background:transparent;
+      box-shadow:none;
+      padding:0;
+      color:#fff;
+      font-size:28px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      user-select:none;
+      transform:translateY(1px);
+      white-space:nowrap;
+      text-align:right;
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:120px 24px 80px;
+      text-align:center;
+      color:#fff;
+    }
+
+    .hero h1{
+      margin:0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size:clamp(3rem, 8vw, 7.25rem);
+      font-weight:500;
+      line-height:.92;
+      letter-spacing:-.04em;
+      text-wrap:balance;
+      text-shadow:0 8px 24px rgba(0,0,0,.28);
+    }
+
+    .scroll-indicator{
+      position:absolute;
+      z-index:2;
+      left:50%;
+      bottom:28px;
+      transform:translateX(-50%);
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:.92;
+    }
+
+    .scroll-indicator .chev{
+      width:16px;
+      height:16px;
+      border-right:2px solid #fff;
+      border-bottom:2px solid #fff;
+      transform:rotate(45deg)
+    }
+
+    /* Work section */
+    .work{
+      padding:72px 24px 34px;
+      background:#fff;
+    }
+
+    .container{
+      width:min(1180px, 100%);
+      margin:0 auto;
+    }
+
+    .section-title{
+      margin:0 0 26px;
+      font-size:clamp(2.5rem, 6vw, 5rem);
+      line-height:.92;
+      font-weight:900;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+    }
+
+    .section-copy{
+      margin:0 0 28px;
+      max-width:700px;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:1rem;
+    }
+
+    .work-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:24px;
+    }
+
+    .work-card{
+      display:block;
+      background: #ffffff;
+    }
+
+    /* Image frame: same size for all cards, no stretching */
+    .work-card .thumb{
+      aspect-ratio:4 / 5;
+      border-radius:18px;
+      overflow:hidden;
+     
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+    }
+
+    .work-card .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      object-position:center;
+      transition:transform .35s ease;
+      display:block;
+    }
+
+    .work-card:hover .thumb img{transform:scale(1.02)}
+
+    .work-card .name{
+      display:block;
+      padding:12px 2px 0;
+      font-size:clamp(.95rem, 1.2vw, 1.2rem);
+      font-weight:800;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      line-height:1.3;
+    }
+
+    .work-card .sub{
+      display:block;
+      padding:4px 2px 0;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.5;
+    }
+
+    /* Footer */
+    .site-footer{
+      margin-top:56px;
+      background:var(--footer);
+      border-top:1px solid #ddd;
+      padding:18px 24px;
+      font-size:14px;
+    }
+
+    .footer-inner{
+      width:min(1180px, 100%);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:#222;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a:hover{text-decoration:underline}
+
+    .back-top{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:#000;
+      font-weight:500;
+      white-space:nowrap;
+    }
+
+    .back-top .arrow{
+      font-size:26px;
+      line-height:1;
+      transform:translateY(-1px);
+    }
+
+    .copyright{color:#111; white-space:nowrap}
+
+    /* Medium screens */
+    @media (max-width: 899px){
+      .work-grid{grid-template-columns:1fr}
+      .hero-topbar{
+        top:10px;
+        left:10px;
+        right:10px;
+      }
+      :root{
+        --toggle-size:58px;
+        --toggle-cell:29px;
+      }
+      .quick-label{
+        min-width:86px;
+        font-size:22px;
+      }
+      .hero-logo img{
+        width:64px;
+      }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 640px){
+      .hero-inner{
+        padding:120px 18px 72px;
+      }
+
+      .work{
+        padding:54px 16px 24px;
+      }
+
+      .hero-logo img{
+        width:102px;
+      }
+
+      .quick-label{
+        display:none;
+      }
+
+      .work-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap:12px;
+      }
+
+      .work-card .thumb{
+        aspect-ratio:1 / 1.2;
+        padding:8px;
+      }
+
+      .work-card .name{
+        font-size:.85rem;
+      }
+
+      .work-card .sub{
+        font-size:.8rem;
+      }
+    }
+
+    @media (max-width: 640px){
+      .hero-inner{
+        padding:120px 18px 72px;
+      }
+
+      .work{
+        padding:54px 16px 24px;
+      }
+
+      .work-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap:12px;
+      }
+
+      .work-card .thumb{
+        aspect-ratio:1 / 1.2;
+        padding:8px;
+      }
+
+      .work-card .name{
+        font-size:.85rem;
+      }
+
+      .work-card .sub{
+        font-size:.8rem;
+      }
+
+      .quick-nav{
+        left:10px;
+        top:10px;
+      }
+
+      .quick-label{
+        display:block;
+        min-width:86px;
+        font-size:22px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <main>
+    <section class="hero">
+      <div class="hero-topbar">
+        <a class="hero-logo" href="index.html" aria-label="Home">
+          <img src="images/logo.png" alt="Logo" />
+        </a>
+
+        <div class="quick-nav" aria-label="Quick navigation">
+          <div class="quick-label" id="quickLabel">WORK</div>
+
+          <div class="brand-toggle" aria-label="Quick menu">
+            <button class="toggle-part part-work" type="button" data-label="WORK" data-link="index.html" aria-label="Go to work page"></button>
+            <div class="spacer" aria-hidden="true"></div>
+            <button class="toggle-part part-about" type="button" data-label="ABOUT" data-link="about.html" aria-label="Go to about page"></button>
+            <button class="toggle-part part-contact" type="button" data-label="CONTACT" data-link="contact.html" aria-label="Go to contact page"></button>
+          </div>
+        </div>
+      </div>
+
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto">
+        <source src="images/istockphoto-1677843353-640_adpp_is.mp4" type="video/mp4" />
+      </video>
+
+      <a class="scroll-indicator" href="#work" aria-label="Scroll to work section">
+        <span>Scroll</span>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="work" id="work">
+      <div class="container">
+        <h2 class="section-title">Our Work</h2>
+
+        <div class="work-grid">
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 8.png" alt="Brand project" /></div></a>
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 6.png" alt="Campaign project" /></div></a>
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 5.png" alt="Luxury project" /></div></a>
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 4.png" alt="Film project" /></div></a>
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 3.png" alt="Motion project" /></div></a>
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 2.png" alt="Lifestyle project" /></div></a>
+          <a class="work-card"><div class="thumb"><img src="images/Screenshot 2026-03-11 163849 1.png" alt="Travel project" /></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+
+      <a class="back-top" href="#top" aria-label="Back to top">
+        <span>Back to top</span>
+        <span class="arrow" aria-hidden="true">↑</span>
+      </a>
+
+      <div class="copyright">© Cosse</div>
+    </div>
+  </footer>
+
+  <script>
+    const quickLabel = document.getElementById('quickLabel');
+    const parts = document.querySelectorAll('.toggle-part');
+    const heroVideo = document.getElementById('heroVideo');
+
+    parts.forEach((part) => {
+      const label = part.dataset.label || 'WORK';
+      const link = part.dataset.link || '#';
+
+      part.addEventListener('mouseenter', () => {
+        if (quickLabel) quickLabel.textContent = label;
+      });
+
+      part.addEventListener('focus', () => {
+        if (quickLabel) quickLabel.textContent = label;
+      });
+
+      part.addEventListener('mouseleave', () => {
+        if (quickLabel) quickLabel.textContent = 'WORK';
+      });
+
+      part.addEventListener('blur', () => {
+        if (quickLabel) quickLabel.textContent = 'WORK';
+      });
+
+      part.addEventListener('click', () => {
+        window.location.href = link;
+      });
+    });
+
+    if (heroVideo) {
+      heroVideo.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>

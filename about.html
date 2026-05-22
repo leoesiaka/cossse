@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosse — About</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b0b0b;
+      --muted:#5f5f5f;
+      --line:#e9e9e9;
+      --footer:#efefef;
+
+      --toggle-size:64px;
+      --toggle-cell:32px;
+      --toggle-rest:#7a7a7a;
+      --toggle-hover:#000000;
+
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .container{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      position:relative;
+      overflow:hidden;
+      background:#000;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.38)),
+        url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=80') center center / cover no-repeat;
+      z-index:0;
+      transform:scale(1.02);
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at 60% 40%, rgba(0,0,0,.08), rgba(0,0,0,.34));
+      z-index:1;
+    }
+
+    /* Top bar same alignment as Work page */
+    .hero-topbar{
+      position:absolute;
+      top:14px;
+      left:14px;
+      right:14px;
+      z-index:5;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      pointer-events:none;
+      gap:16px;
+    }
+
+    .hero-logo{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:auto;
+      flex:0 0 auto;
+    }
+
+    .hero-logo img{
+      display:block;
+      width:120px;
+      height:auto;
+      object-fit:contain;
+    }
+
+    .quick-nav{
+      position:static;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      pointer-events:auto;
+      flex-direction:row;
+      justify-content:flex-end;
+    }
+
+    .brand-toggle{
+      width:var(--toggle-size);
+      height:var(--toggle-size);
+      display:grid;
+      grid-template-columns:var(--toggle-cell) var(--toggle-cell);
+      grid-template-rows:var(--toggle-cell) var(--toggle-cell);
+      background:transparent;
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+
+    .toggle-part{
+      appearance:none;
+      border:0;
+      padding:0;
+      margin:0;
+      display:block;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:var(--toggle-rest);
+      cursor:pointer;
+      transition:background .18s ease, transform .18s ease, filter .18s ease;
+    }
+
+    .toggle-part:hover,
+    .toggle-part:focus-visible{
+      background:var(--toggle-hover);
+      outline:none;
+    }
+
+    .toggle-part:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.02);
+    }
+
+    .part-work{
+      grid-column:1;
+      grid-row:1;
+      border-radius:0;
+      background:var(--toggle-rest);
+    }
+
+    .part-about{
+      grid-column:1;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-top-right-radius:999px;
+    }
+
+    .part-contact{
+      grid-column:2;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-radius:0;
+    }
+
+    .spacer{
+      grid-column:2;
+      grid-row:1;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:transparent;
+      pointer-events:none;
+    }
+
+    .quick-label{
+      min-width:110px;
+      background:transparent;
+      box-shadow:none;
+      padding:0;
+      color:#fff;
+      font-size:28px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      user-select:none;
+      transform:translateY(1px);
+      white-space:nowrap;
+      text-align:right;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:3;
+      min-height:100vh;
+      display:flex;
+      align-items:flex-end;
+      padding:120px 0 64px;
+    }
+
+    .hero-copy{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:14px;
+    }
+
+    .hero-kicker{
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      opacity:.9;
+      margin:0;
+    }
+
+    .hero-title{
+      margin:0;
+      font-size:clamp(2.8rem, 6vw, 6rem);
+      line-height:.92;
+      letter-spacing:-.06em;
+      font-weight:800;
+      max-width:11ch;
+      text-wrap:balance;
+    }
+
+    .hero-scroll{
+      position:absolute;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      z-index:3;
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      opacity:.92;
+    }
+
+    .hero-scroll .chev{
+      width:16px;
+      height:16px;
+      border-right:2px solid #fff;
+      border-bottom:2px solid #fff;
+      transform:rotate(45deg)
+    }
+
+    /* SECTIONS */
+    .section-block{
+      padding:72px 0;
+      background:#fff;
+    }
+
+    .section-grid{
+      display:grid;
+      grid-template-columns:180px minmax(0, 1fr);
+      gap:40px;
+      align-items:start;
+    }
+
+    .section-label{
+      font-size:12px;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      margin:4px 0 0;
+    }
+
+    .section-heading{
+      margin:0;
+      font-size:clamp(1.8rem, 3.4vw, 3rem);
+      line-height:1.02;
+      letter-spacing:-.05em;
+      font-weight:800;
+      max-width:14ch;
+    }
+
+    .dna-list{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .dna-item{
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+
+    .dna-item h3{
+      margin:0 0 10px;
+      font-size:1rem;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+
+    .dna-item p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+      font-size:.98rem;
+    }
+
+    .simple-list{
+      margin:0;
+      padding:0;
+      list-style:none;
+    }
+
+    .simple-list li{
+      padding:12px 0;
+      border-bottom:1px solid var(--line);
+      font-size:1rem;
+      line-height:1.6;
+    }
+
+    .philosophy-banner{
+      position:relative;
+      min-height:340px;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      color:#fff;
+      background:
+        linear-gradient(90deg, rgba(12,12,12,.72), rgba(12,12,12,.32)),
+        url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80') center center / cover no-repeat;
+    }
+
+    .philosophy-inner{
+      width:min(1400px, calc(100% - 48px));
+      margin:0 auto;
+      padding:52px 0;
+      display:grid;
+      grid-template-columns:220px minmax(0, 1fr);
+      gap:56px;
+      align-items:center;
+    }
+
+    .philosophy-text{
+      margin:0;
+      font-size:clamp(1.5rem, 3vw, 3rem);
+      line-height:1.12;
+      letter-spacing:-.04em;
+      font-weight:800;
+      max-width:100%;
+      width:min(1000px, 100%);
+    }
+
+    /* FOOTER */
+    .site-footer{
+      background:var(--footer);
+      border-top:1px solid #ddd;
+      padding:18px 24px;
+      font-size:14px;
+    }
+
+    .footer-inner{
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:#222;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a:hover{text-decoration:underline}
+
+    .back-top{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:#000;
+      font-weight:500;
+      white-space:nowrap;
+    }
+
+    .back-top .arrow{
+      font-size:26px;
+      line-height:1;
+      transform:translateY(-1px);
+    }
+
+    .copyright{color:#111; white-space:nowrap}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-topbar{
+        top:10px;
+        left:10px;
+        right:10px;
+      }
+
+      :root{
+        --toggle-size:58px;
+        --toggle-cell:29px;
+      }
+
+      .quick-label{
+        min-width:86px;
+        font-size:22px;
+      }
+
+      .hero-content{
+        padding-top:110px;
+      }
+
+      .section-grid,
+      .philosophy-inner{
+        grid-template-columns:1fr;
+        gap:18px;
+      }
+
+      .dna-list{
+        grid-template-columns:1fr;
+      }
+
+      .section-heading,
+      .philosophy-text{
+        max-width:100%;
+      }
+    }
+
+    @media (max-width: 640px){
+      .container,
+      .hero-copy,
+      .philosophy-inner{
+        width:min(var(--max), calc(100% - 28px));
+      }
+
+      .hero-logo img{
+        width:102px;
+      }
+
+      .quick-label{
+        display:none;
+      }
+
+      .hero-content{
+        padding-top:100px;
+      }
+
+      .hero-title{
+        max-width:100%;
+      }
+
+      .section-block{
+        padding:56px 0;
+      }
+
+      .philosophy-banner{
+        min-height:auto;
+      }
+
+      .philosophy-inner{
+        padding:42px 0;
+      }
+    }
+    
+    @media (max-width: 640px){
+  .hero-inner{
+    padding:120px 18px 72px;
+  }
+
+  .work{
+    padding:54px 16px 24px;
+  }
+
+  .work-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+  }
+
+  .work-card .thumb{
+    aspect-ratio:1 / 1.2;
+  }
+
+  .work-card .name{
+    font-size:.85rem;
+  }
+
+  .work-card .sub{
+    font-size:.8rem;
+  }
+
+  .quick-nav{
+    left:10px;
+    top:10px;
+  }
+
+  .quick-label{
+    display:block;
+    min-width:86px;
+    font-size:22px;
+  }
+}
+  </style>
+  </style>
+</head>
+<body id="top">
+  <main>
+    <section class="hero">
+      <div class="hero-topbar">
+        <a class="hero-logo" href="index.html" aria-label="Home">
+          <img src="images/logo.png" alt="Logo" />
+        </a>
+
+        <div class="quick-nav" aria-label="Quick navigation">
+          <div class="quick-label" id="quickLabel">ABOUT</div>
+
+          <div class="brand-toggle" aria-label="Quick menu">
+            <button class="toggle-part part-work" type="button" data-label="WORK" data-link="index.html" aria-label="Go to work page"></button>
+            <div class="spacer" aria-hidden="true"></div>
+            <button class="toggle-part part-about" type="button" data-label="ABOUT" data-link="about.html" aria-label="Go to about page"></button>
+            <button class="toggle-part part-contact" type="button" data-label="CONTACT" data-link="contact.html" aria-label="Go to contact page"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-kicker">About</div>
+          <h1 class="hero-title">We constantly challenge the status quo.</h1>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#dna" aria-label="Scroll to content">
+        <span>Scroll</span>
+        <span class="chev" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="section-block" id="dna">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-label">OUR DNA</div>
+          <div class="dna-list">
+            <article class="dna-item">
+              <h3>HEART</h3>
+              <p>We put everything we have into everything we do.</p>
+            </article>
+
+            <article class="dna-item">
+              <h3>CAN DO</h3>
+              <p>We go to any length to deliver on our promises.</p>
+            </article>
+
+            <article class="dna-item">
+              <h3>WILL DO</h3>
+              <p>We always deliver impactful ideas that challenge the status quo.</p>
+            </article>
+
+            <article class="dna-item">
+              <h3>ECCLECTIC</h3>
+              <p>Youthful, mold breaking, tangential thinking and delivery.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="philosophy-banner">
+      <div class="philosophy-inner">
+        <div class="section-label">OUR PHILOSOPHY</div>
+        <div>
+          <h2 class="philosophy-text">HUMAN BEINGS ARE SIMPLE AT HEART AND CAN ALWAYS BE ENGAGED IN SIMPLE WAYS.</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-label">OUR SERVICE OFFERING</div>
+          <div>
+            <ul class="simple-list">
+              <li>Advertising</li>
+              <li>Media Management</li>
+              <li>Cause Marketing</li>
+              <li>Content Development</li>
+              <li>Storytelling</li>
+              <li>Branding and Design</li>
+              <li>Channel Management</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-label">ADVERTISING</div>
+          <div>
+            <ul class="simple-list">
+              <li>Strategic planning and account management</li>
+              <li>Concept development and execution for print, radio, television, out-of-home and digital/web</li>
+              <li>Creative development for local languages</li>
+              <li>Supervise and provide photography, video and audio productions, animation services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-label">MEDIA MANAGEMENT</div>
+          <div>
+            <ul class="simple-list">
+              <li>Strategic media planning based on audience reach parameters</li>
+              <li>Strategic media buying</li>
+              <li>Digital media planning and buying</li>
+              <li>Media / public relations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-label">HOW WE WORK</div>
+          <div>
+            <ul class="simple-list">
+              <li>Research and Surveys</li>
+              <li>Strategy Development</li>
+              <li>Conceptualization</li>
+              <li>Concept Test</li>
+              <li>Implementation</li>
+              <li>Evaluation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-label">WHY IT WORKS</div>
+          <div>
+            <ul class="simple-list">
+              <li>Integrity</li>
+              <li>Professionalism</li>
+              <li>Passionate Commitment</li>
+              <li>Rapport</li>
+              <li>Painstaking</li>
+              <li>Family of Professionals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+
+      <a class="back-top" href="#top" aria-label="Back to top">
+        <span>Back to top</span>
+        <span class="arrow" aria-hidden="true">↑</span>
+      </a>
+
+      <div class="copyright">© Cosse</div>
+    </div>
+  </footer>
+
+  <script>
+    const quickLabel = document.getElementById('quickLabel');
+    const parts = document.querySelectorAll('.toggle-part');
+
+    parts.forEach((part) => {
+      const label = part.dataset.label || 'ABOUT';
+      const link = part.dataset.link || '#';
+
+      part.addEventListener('mouseenter', () => {
+        if (quickLabel) quickLabel.textContent = label;
+      });
+
+      part.addEventListener('focus', () => {
+        if (quickLabel) quickLabel.textContent = label;
+      });
+
+      part.addEventListener('mouseleave', () => {
+        if (quickLabel) quickLabel.textContent = 'ABOUT';
+      });
+
+      part.addEventListener('blur', () => {
+        if (quickLabel) quickLabel.textContent = 'ABOUT';
+      });
+
+      part.addEventListener('click', () => {
+        window.location.href = link;
+      });
+    });
+  </script>
+</body>
+</html>

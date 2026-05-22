@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosse — Contact</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b0b0b;
+      --muted:#5f5f5f;
+      --line:#e9e9e9;
+      --footer:#efefef;
+      --shadow:0 14px 40px rgba(0,0,0,.12);
+
+      --toggle-size:64px;
+      --toggle-cell:32px;
+      --toggle-rest:#7a7a7a;
+      --toggle-hover:#000000;
+
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .container{
+      width:min(var(--max), calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    /* HERO MAP */
+    .hero-map{
+      width:100%;
+      height:50vh;
+      min-height:360px;
+      position:relative;
+      overflow:hidden;
+      background:#ddd;
+    }
+
+    .hero-map iframe{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      border:0;
+      pointer-events:none;
+      filter:saturate(1.02) contrast(1.03) brightness(.95);
+      transform:scale(1.02);
+    }
+
+    .hero-map::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.22));
+      z-index:1;
+      pointer-events:none;
+    }
+
+    /* TOP BAR */
+    .hero-topbar{
+      position:absolute;
+      top:14px;
+      left:14px;
+      right:14px;
+      z-index:5;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      pointer-events:none;
+      gap:16px;
+    }
+
+    .hero-logo{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:auto;
+      flex:0 0 auto;
+    }
+
+    .hero-logo img{
+      display:block;
+      width:120px;
+      height:auto;
+      object-fit:contain;
+    }
+
+    .quick-nav{
+      position:static;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      pointer-events:auto;
+      flex-direction:row;
+      justify-content:flex-end;
+    }
+
+    .brand-toggle{
+      width:var(--toggle-size);
+      height:var(--toggle-size);
+      display:grid;
+      grid-template-columns:var(--toggle-cell) var(--toggle-cell);
+      grid-template-rows:var(--toggle-cell) var(--toggle-cell);
+      background:transparent;
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+
+    .toggle-part{
+      appearance:none;
+      border:0;
+      padding:0;
+      margin:0;
+      display:block;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:var(--toggle-rest);
+      cursor:pointer;
+      transition:background .18s ease, transform .18s ease, filter .18s ease;
+    }
+
+    .toggle-part:hover,
+    .toggle-part:focus-visible{
+      background:var(--toggle-hover);
+      outline:none;
+    }
+
+    .toggle-part:hover{
+      transform:translateY(-1px);
+      filter:brightness(1.02);
+    }
+
+    .part-work{
+      grid-column:1;
+      grid-row:1;
+      border-radius:0;
+      background:var(--toggle-rest);
+    }
+
+    .part-about{
+      grid-column:1;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-top-right-radius:999px;
+    }
+
+    .part-contact{
+      grid-column:2;
+      grid-row:2;
+      background:var(--toggle-rest);
+      border-radius:0;
+    }
+
+    .spacer{
+      grid-column:2;
+      grid-row:1;
+      width:var(--toggle-cell);
+      height:var(--toggle-cell);
+      background:transparent;
+      pointer-events:none;
+    }
+
+    .quick-label{
+      min-width:110px;
+      background:transparent;
+      box-shadow:none;
+      padding:0;
+      color:#fff;
+      font-size:28px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.05em;
+      text-transform:uppercase;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      user-select:none;
+      transform:translateY(1px);
+      white-space:nowrap;
+      text-shadow:0 2px 8px rgba(0,0,0,.45);
+      text-align:right;
+    }
+
+    /* Main section */
+    .contact-main{
+      padding:72px 0 80px;
+      background:#fff;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:32px;
+      align-items:stretch;
+    }
+
+    .contact-image-wrap{
+      border-radius:24px;
+      overflow:hidden;
+      min-height:520px;
+      box-shadow:0 16px 44px rgba(0,0,0,.08);
+      background:#f2f2f2;
+    }
+
+    .contact-image-wrap img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .contact-info{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:34px;
+      padding:18px 0;
+    }
+
+    .info-block{
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+
+    .info-block h2{
+      margin:0 0 12px;
+      font-size:clamp(1.5rem, 2.8vw, 2.2rem);
+      line-height:1;
+      letter-spacing:-.04em;
+      text-transform:uppercase;
+    }
+
+    .info-block p{
+      margin:0;
+      max-width:560px;
+      color:#111;
+      font-size:clamp(1rem, 1.35vw, 1.12rem);
+      line-height:1.8;
+    }
+
+    .details-list{
+      display:grid;
+      gap:18px;
+      margin-top:18px;
+    }
+
+    .detail{
+      padding:16px 0 0;
+      border-top:1px solid var(--line);
+    }
+
+    .detail span{
+      display:block;
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    .detail strong{
+      display:block;
+      font-size:1rem;
+      line-height:1.65;
+      font-weight:700;
+    }
+
+    /* Footer */
+    .site-footer{
+      background:var(--footer);
+      border-top:1px solid #ddd;
+      padding:18px 24px;
+      font-size:14px;
+    }
+
+    .footer-inner{
+      width:min(var(--max), 100%);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:#222;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a:hover{text-decoration:underline}
+
+    .back-top{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:#000;
+      font-weight:500;
+      white-space:nowrap;
+    }
+
+    .back-top .arrow{
+      font-size:26px;
+      line-height:1;
+      transform:translateY(-1px);
+    }
+
+    .copyright{color:#111; white-space:nowrap}
+
+    @media (max-width: 899px){
+      :root{
+        --toggle-size:58px;
+        --toggle-cell:29px;
+      }
+
+      .hero-topbar{
+        top:10px;
+        left:10px;
+        right:10px;
+      }
+
+      .hero-logo img{
+        width:64px;
+      }
+
+      .quick-label{
+        min-width:86px;
+        font-size:22px;
+      }
+
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .contact-image-wrap{
+        min-height:420px;
+      }
+
+      .hero-map{
+        min-height:320px;
+      }
+    }
+
+    @media (max-width: 640px){
+      .container{
+        width:min(var(--max), calc(100% - 28px));
+      }
+
+      .contact-main{
+        padding:54px 0 64px;
+      }
+
+      .contact-image-wrap{
+        min-height:320px;
+        border-radius:18px;
+      }
+
+      .hero-logo img{
+        width:102px;
+      }
+
+      .quick-label{
+        display:none;
+      }
+
+      .hero-map{
+        height:50vh;
+        min-height:280px;
+      }
+    }
+    
+    @media (max-width: 640px){
+  .hero-inner{
+    padding:120px 18px 72px;
+  }
+
+  .work{
+    padding:54px 16px 24px;
+  }
+
+  .work-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+  }
+
+  .work-card .thumb{
+    aspect-ratio:1 / 1.2;
+  }
+
+  .work-card .name{
+    font-size:.85rem;
+  }
+
+  .work-card .sub{
+    font-size:.8rem;
+  }
+
+  .quick-nav{
+    left:10px;
+    top:10px;
+  }
+
+  .quick-label{
+    display:block;
+    min-width:86px;
+    font-size:22px;
+  }
+}
+  </style>
+</head>
+<body id="top">
+  <main>
+    <section class="hero-map" aria-label="Map hero">
+      <iframe
+        title="Map placeholder"
+        src="https://www.google.com/maps?q=Lagos%20Mainland%2C%20Lagos%2C%20Nigeria&output=embed"
+        loading="lazy">
+      </iframe>
+
+      <div class="hero-topbar">
+        <a class="hero-logo" href="index.html" aria-label="Home">
+          <img src="images/logo.png" alt="Logo" />
+        </a>
+
+        <div class="quick-nav" aria-label="Quick navigation">
+          <div class="quick-label" id="quickLabel">CONTACT</div>
+
+          <div class="brand-toggle" aria-label="Quick menu">
+            <button class="toggle-part part-work" type="button" data-label="WORK" data-link="index.html" aria-label="Go to work page"></button>
+            <div class="spacer" aria-hidden="true"></div>
+            <button class="toggle-part part-about" type="button" data-label="ABOUT" data-link="about.html" aria-label="Go to about page"></button>
+            <button class="toggle-part part-contact" type="button" data-label="CONTACT" data-link="contact.html" aria-label="Go to contact page"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-main" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-image-wrap">
+            <img src="images/bf0cbea8d767fe8b0b8f24c52c8ad8672686501f.png" alt="Office and creative workspace" />
+          </div>
+
+          <div class="contact-info">
+            <div class="info-block">
+              <h2>Location</h2>
+              <p>
+                Lagos Mainland, Lagos State, Nigeria. A creative base positioned for brand work, collaboration,
+                and client support across local and remote projects.
+              </p>
+            </div>
+
+            <div class="info-block">
+              <h2>Contact</h2>
+              <div class="details-list">
+                <div class="detail">
+                  <span>Number</span>
+                  <strong>+2349095966857</strong>
+                </div>
+                <div class="detail">
+                  <span>Hours</span>
+                  <strong>Mon–Fri, 9:00am to 6:00pm</strong>
+                </div>
+                <div class="detail">
+                  <span>Email Address</span>
+                  <strong>info@cosseltd.com</strong>
+                </div>
+                <div class="detail">
+                  <span>Response Time</span>
+                  <strong>We usually reply within 24 hours.</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+
+      <a class="back-top" href="#top" aria-label="Back to top">
+        <span>Back to top</span>
+        <span class="arrow" aria-hidden="true">↑</span>
+      </a>
+
+      <div class="copyright">© Cosse</div>
+    </div>
+  </footer>
+
+  <script>
+    const quickLabel = document.getElementById('quickLabel');
+    const parts = document.querySelectorAll('.toggle-part');
+
+    parts.forEach((part) => {
+      const label = part.dataset.label || 'CONTACT';
+      const link = part.dataset.link || '#';
+
+      part.addEventListener('mouseenter', () => {
+        if (quickLabel) quickLabel.textContent = label;
+      });
+
+      part.addEventListener('focus', () => {
+        if (quickLabel) quickLabel.textContent = label;
+      });
+
+      part.addEventListener('mouseleave', () => {
+        if (quickLabel) quickLabel.textContent = 'CONTACT';
+      });
+
+      part.addEventListener('blur', () => {
+        if (quickLabel) quickLabel.textContent = 'CONTACT';
+      });
+
+      part.addEventListener('click', () => {
+        window.location.href = link;
+      });
+    });
+  </script>
+</body>
+</html>
